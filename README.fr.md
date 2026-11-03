@@ -40,7 +40,7 @@ L'interface est disponible en français et en anglais (elle suit la langue de Ho
 ### Manuelle
 
 1. Copiez `bambu-printer-card.js` dans `config/www/bambu-printer-card.js`.
-2. *Paramètres → Tableaux de bord → ⋮ → Ressources* : ajoutez `/local/bambu-printer-card.js?v=1.1.0` (type *Module JavaScript*).
+2. *Paramètres → Tableaux de bord → ⋮ → Ressources* : ajoutez `/local/bambu-printer-card.js?v=1.1.1` (type *Module JavaScript*).
 
 Rechargez ensuite la page avec Ctrl+Maj+R.
 

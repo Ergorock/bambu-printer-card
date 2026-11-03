@@ -40,7 +40,7 @@ For a wide card in a *sections* view, make the section full width (`column_span`
 ### Manual
 
 1. Copy `bambu-printer-card.js` to `config/www/bambu-printer-card.js`.
-2. *Settings → Dashboards → ⋮ → Resources*: add `/local/bambu-printer-card.js?v=1.1.0` (type *JavaScript module*).
+2. *Settings → Dashboards → ⋮ → Resources*: add `/local/bambu-printer-card.js?v=1.1.1` (type *JavaScript module*).
 
 Then reload the page with Ctrl+Shift+R.
 

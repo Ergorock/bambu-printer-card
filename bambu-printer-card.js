@@ -28,7 +28,7 @@
  *     sensor.nozzle_temp: sensor.ma_buse
  */
 
-const CARD_VERSION = "1.1.0";
+const CARD_VERSION = "1.1.1";
 const PLATFORM = "bambu_lab";
 
 const STRINGS = {
@@ -640,7 +640,7 @@ class BambuPrinterCard extends HTMLElement {
     const task = this._val("sensor.subtask_name") || this._val("sensor.gcode_file");
     const layer = this._num("sensor.current_layer");
     const layers = this._num("sensor.total_layers");
-    const remaining = this._num("sensor.remaining_time");
+    const remaining = this._minutes("sensor.remaining_time");
     const stage = this._fmt("sensor.stage");
     const weight = this._num("sensor.print_weight");
     const length = this._num("sensor.print_length");
@@ -650,7 +650,7 @@ class BambuPrinterCard extends HTMLElement {
       return `<div class="section empty">${t("no_print")}</div>`;
     }
 
-    const end = remaining ? this._endTime(remaining) : null;
+    const end = this._endTime(remaining);
     return `
       <div class="section job">
         <div class="job-title" data-more="${esc(this._eid("sensor.subtask_name") || "")}">
@@ -868,8 +868,22 @@ class BambuPrinterCard extends HTMLElement {
     return `${m} min`;
   }
 
+  // Durée convertie en minutes selon l'unité du capteur (affichable en s, min, h ou j dans HA)
+  _minutes(key) {
+    const v = this._num(key);
+    if (v == null) return null;
+    const unit = this._st(key)?.attributes.unit_of_measurement;
+    const factor = { s: 1 / 60, min: 1, h: 60, d: 1440 }[unit] ?? 1;
+    return v * factor;
+  }
+
+  // Heure de fin : capteur de l'imprimante si disponible, sinon maintenant + temps restant
   _endTime(remainingMin) {
-    const end = new Date(Date.now() + remainingMin * 60000);
+    const sensor = Date.parse(this._val("sensor.end_time"));
+    let end;
+    if (Number.isFinite(sensor) && sensor > Date.now() - 60000) end = new Date(sensor);
+    else if (remainingMin) end = new Date(Date.now() + remainingMin * 60000);
+    else return null;
     const locale = this._hass.locale?.language || "fr";
     const time = end.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
     const today = new Date();

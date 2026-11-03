@@ -66,7 +66,9 @@
     add("sensor.p_task", `${S}_subtask_name`, P, printing ? "Support casque v3" : "unavailable");
     add("sensor.p_layer", `${S}_current_layer`, P, printing ? 142 : 0);
     add("sensor.p_layers", `${S}_total_layers`, P, printing ? 226 : 0);
-    add("sensor.p_rem", `${S}_remaining_time`, P, printing ? 87 : 0);
+    // Comme l'intégration réelle : temps restant en heures, heure de fin en horodatage
+    add("sensor.p_rem", `${S}_remaining_time`, P, printing ? 1.78333333333333 : 0, { unit_of_measurement: "h", device_class: "duration" });
+    add("sensor.p_end", `${S}_end_time`, P, printing ? new Date(Date.now() + 107 * 60000).toISOString() : "unknown", { device_class: "timestamp" });
     add("sensor.p_weight", `${S}_print_weight`, P, printing ? 48.2 : 0);
     add("sensor.p_length", `${S}_print_length`, P, printing ? 16.07 : 0);
     add("sensor.p_noz", `${S}_nozzle_temp`, P, off ? 0 : printing ? 219.6 : 31);
